@@ -78,6 +78,10 @@ python build.py
 
 仅供在自己的设备上学习、研究使用。使用本模块造成的一切后果由使用者自己承担。
 
+## 许可证
+
+[MIT](LICENSE)
+
 ## English
 
 `knox_clean` is a KernelSU module that makes the Samsung Knox warranty bit
