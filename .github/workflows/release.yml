@@ -1,0 +1,40 @@
+# module.prop 里的版本号是唯一的版本来源。
+# 推送到 main 且 module.prop 有改动时，打包并建一个带 zip 的 Release；
+# 已经有同名 Release 时只更新 zip。也可以在 Actions 页面手动触发。
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - module.prop
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+
+      - name: Build
+        run: python build.py
+
+      - name: Release
+        run: |
+          version="$(sed -n 's/^version=//p' module.prop)"
+          if gh release view "$version" >/dev/null 2>&1; then
+            gh release upload "$version" out/*.zip --clobber
+          else
+            gh release create "$version" out/*.zip --title "$version" --generate-notes --target "$GITHUB_SHA"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}

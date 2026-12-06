@@ -1,0 +1,6 @@
+id=knox_clean
+name=Knox 熔断隐藏
+version=v1.0.0
+versionCode=1
+author=Rainday17
+description=把三星 Knox 保修熔断位（warranty_bit）显示为未熔断。只改内存里的系统属性，不改、不挂载任何系统文件；重启即恢复，下次 root 时自动生效。
